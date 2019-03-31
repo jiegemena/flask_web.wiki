@@ -92,3 +92,25 @@ from flask import current_app
 current_app.config['HOST']
 
 ```
+
+## 五、 拦截器
+
+```
+    @app.after_request
+    def after_request(response):
+        token = 'test'
+        response.set_cookie('csrf_token', token)
+        print('request end')
+        return response
+
+    @app.before_request
+    def print_request_info():
+        print("请求地址：" + str(request.path))
+        print("请求方法：" + str(request.method))
+        print("---请求headers--start--")
+        print(str(request.headers).rstrip())
+        print("---请求headers--end----")
+        print("GET参数：" + str(request.args))
+        print("POST参数：" + str(request.form))
+
+```
