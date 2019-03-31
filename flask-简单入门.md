@@ -94,6 +94,7 @@ current_app.config['HOST']
 ```
 
 ## 五、 拦截器
+1、 Blueprint 一样可以使用，用法一样
 
 ```
     @app.after_request
