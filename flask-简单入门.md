@@ -47,9 +47,19 @@ from flask import Flask
 app = Flask(__name__)
 
 
-@app.route('/')
+@app.route('/', methods=['GET', 'POST'])
 def hello_world():
     return 'Hello World!'
+
+# get /login
+@app.route('/login')
+def login():
+    return 'login'
+
+# get /home/test
+@app.route('/home/<action>')
+def home(action):
+    return 'home:' + action
 
 
 if __name__ == '__main__':
